@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial,sans-serif;}
+html{scroll-behavior:smooth;}
+
+body{
+    background:#f0f4ff;
+    color:#222;
+    transition:0.4s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:#eee;
+}
+body.dark section h2{color:#ffca28;}
+body.dark .project-box{background:#1e1e1e;color:white;}
+body.dark footer{background:#000;}
+body.dark nav{background:rgba(0,0,0,0.9);}
+
+/* NAVBAR */
+nav{
+    position:fixed;top:0;left:0;width:100%;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:15px 40px;background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(6px);z-index:999;
+}
+nav h2{color:#fff;}
+nav ul{display:flex;list-style:none;}
+nav ul li{margin-left:25px;}
+nav ul li a{
+    color:white;text-decoration:none;font-weight:500;
+}
+nav ul li a.active, nav ul li a:hover{color:#ffca28;}
+
+.theme-btn{
+    background:#ffca28;border:none;padding:6px 12px;
+    border-radius:5px;font-weight:bold;cursor:pointer;
+}
+
+/* HEADER */
+header{
+    height:100vh;
+    background:linear-gradient(to right,#141E30,#243B55);
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;color:white;padding-top:60px;
+    animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.profile-img{
+    width:170px;height:170px;border-radius:50%;
+    border:5px solid #ffca28;
+    margin-bottom:20px;object-fit:cover;
+}
+h1 span{color:#ffca28;}
+.role{color:#ffca28;font-size:22px;font-weight:bold;}
+
+.btn{
+    padding:10px 22px;background:#ffca28;color:#000;
+    text-decoration:none;border-radius:5px;
+    font-weight:600;margin-top:18px;
+    display:inline-block;
+}
+.btn:hover{background:#ffe278;}
+
+/* SOCIAL ICONS */
+.socials{
+    margin-top:15px;
+}
+.socials a{
+    color:white;font-size:22px;
+    margin:0 10px;text-decoration:none;
+}
+.socials a:hover{color:#ffca28;}
+
+/* SECTIONS */
+section{
+    padding:80px 60px;text-align:center;
+    animation:fadeIn 0.8s ease;
+}
+section h2{
+    font-size:35px;margin-bottom:20px;
+    color:#141E30;
+}
+
+/* PROJECTS */
+.project-box{
+    width:70%;margin:20px auto;
+    background:white;padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+.project-box:hover{transform:scale(1.05);}
+
+/* FOOTER */
+footer{
+    background:#141E30;color:white;
+    text-align:center;padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>My Portfolio</h2>
+    <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</nav>
+
+<!-- HOME -->
+<header id="home">
+    <img src="WhatsApp Image 2025-12-25 at 18.12.34.jpeg" class="profile-img">
+    <h1>Hi, I'm <span>Bala Subrahmanyam</span></h1>
+    <div class="role">Developer</div>
+
+    <a href="BALA-SUBRAHMANYAM-PULIVARTHI-FlowCV-Resume-20260129.pdf" download class="btn">Download Resume</a>
+
+    <div class="socials">
+        <a href="https://github.com/Balasubrahmanyam46?tab=repositories" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/bala-subrahmanyam-pulivarthi-0746a4310/" target="_blank">LinkedIn</a>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        I am a fresher with a Computer Science degree and a solid foundation in programming, data structures, and algorithms. I am skilled in Core Java, proficient in Python, and have strong problem-solving and analytical abilities. I am a quick learner with a keen interest in technology and software development. Through academic and personal projects, I have gained hands-on experience and familiarity with software development practices, version control, and databases. I am eager to apply my knowledge in real-world projects and grow as a software professional.
+    </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project-box">Budget Craft </div>
+    <div class="project-box">Health AI - Intelligent Healthcare Assistant</div>
+    <div class="project-box">Recipe Sharing</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: balasubrahmanyampulivarthi@gmail.com</p>
+    <p>Phone: +91 9059542468</p>
+</section>
+
+<footer>© 2025 Bala Subrahmanyam. All Rights Reserved.</footer>
+
+<script>
+// ACTIVE NAV
+const sections = document.querySelectorAll("section, header");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+window.addEventListener("scroll", () => {
+    let current="";
+    sections.forEach(sec=>{
+        if(scrollY>=sec.offsetTop-150) current=sec.id;
+    });
+    navLinks.forEach(a=>{
+        a.classList.remove("active");
+        document.querySelector(`nav a[href*=${current}]`)?.classList.add("active");
+    });
+});
+
+// THEME TOGGLE
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
